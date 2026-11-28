@@ -5,13 +5,35 @@ st.set_page_config(
 )
 
 
-page = st.navigation(
-  [
-    st.Page("app_pages/overview_p1.py", title = "Overview", icon = "ℹ️"),
-    st.Page("app_pages/risk_heatmap_p2.py", title = "Risk Heatmap", icon = "📈"),
-    st.Page("app_pages/sector_lookup.py", title = "Data Lookup by Sector", icon = "🔎")
+# ----- Information Section
+# Project Overview
+proj_overview = st.Page("app_pages/01_proj_overview.py", title = "Project Overview", icon = ":material/info_i:")
 
-  ]
+
+# ----- Warning System Section
+watch_list = st.Page("app_pages/watch_list.py", title = "Watch List", icon = ":material/warning:")
+risk_heat = st.Page("app_pages/risk_heatmap.py", title = "Risk Heatmap", icon = ":material/map:")
+sector_look = st.Page("app_pages/sector_lookup.py", title = "Data Lookup by Sector", icon = ":material/fact_check:")
+
+# ----- Model Performance Section --------
+model_perf = st.Page("app_pages/model_performance.py", title = "Comparison", icon = ":material/graph_8:")
+# ----- Data Section 
+ipi_dosm = st.Page(
+    "https://open.dosm.gov.my/data-catalogue/ipi_2d",
+    title="OpenDOSM: IPI (2 Digit)",
+    icon=":material/open_in_new:"
+)
+
+msic_lookup = st.Page("https://open.dosm.gov.my/data-catalogue/msic", title = "OpenDOSM: MSIC Lookup", icon = ":material/open_in_new:")
+
+# ----- Page
+page = st.navigation(
+  {
+    "Information": [proj_overview],
+    "Warning System": [watch_list, risk_heat, sector_look],
+    "Model Performance": [model_perf],
+    "Data": [ipi_dosm, msic_lookup],
+  }
 )
 
 page.run()

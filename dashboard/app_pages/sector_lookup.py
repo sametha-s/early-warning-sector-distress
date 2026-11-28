@@ -71,7 +71,7 @@ display_df = filtered_df[["date", "name", "growth_yoy", "yoy_roll_6", "distress"
   "name": "Sector",
   "growth_yoy": "YoY Growth (%)",
   "yoy_roll_6": "6-month Average YoY (%)",
-  "distress": "Is the sector in distress?"})
+  "distress": "Is the sector in distress this month?"})
 
 st.dataframe(display_df)
 

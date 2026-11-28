@@ -1,6 +1,8 @@
 import streamlit as st
+
 import pandas as pd
 from pathlib import Path
+import matplotlib.pyplot as plt
 
 DATA = Path(__file__).parent.parent   # the folder that app.py lives in
 
@@ -31,7 +33,7 @@ table = (table.join(names.set_index("division")) # adds sector name
             .reset_index()) # turns division from the index back into an ordinary column
 
 # ---- Page ------
-st.title("Early-Warning for Manufacturing Sectors")
+st.title("⚠️ Early-Warning for Manufacturing Sector Distress")
 st.caption(f"As of {pd.Timestamp(latest_d): %B %Y}. "
             "Risk of distress six months ahead, by manufacturing sector.")
 
@@ -48,7 +50,11 @@ c3.metric("Low", n_low, border = True)
 c4.metric("New High this month", new_high, border = True)
 c5.metric("Dropped out of High", left_high, border = True)
 
-st.subheader("Sector watchlist")
+# ------ Sector Watchlist --------------------------------------------------------------------------------------------------------
+st.subheader("Sector Watchlist")
+st.caption("This watchlist represents the estimated risk of Malaysian Manufacturing Sector distress in **March 2027** "
+"(6-month ahead estimated distress risk from latest available date).")
+
 
 def colour(v):
     return {"High": "background-color: #8B0000",
@@ -67,8 +73,24 @@ st.dataframe(
     show.style.map(colour, subset=["Tier"]) 
         .format({"Risk": "{:.3f}", "Change vs last month": "{:+.3f}",
                 "YoY growth (%)": "{:.1f}", "6-month avg YoY (%)": "{:.1f}"}),
-    hide_index=True, use_container_width=True)
+    hide_index=True, width = "stretch")
 
 st.caption("In the backtest, about 1 in 5 High flags was followed by distress, "
         "compared with about 1 in 11 by chance. Treat it as a screening tool, "
         "not a forecast.")
+
+# ------------------------
+st.subheader("Watchlist Bar Chart")
+top = table.head(10).iloc[::-1]                       # reversed so the riskiest bar is on top
+colours = top["tier"].map({"High": "#8B0000", "Watch": "#BA8E23", "Low": "#06402B"})
+
+HIGH, WATCH = 0.12, 0.10
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+ax.barh(top["name"].str.slice(0, 32), top["prob"], color=colours)
+ax.axvline(HIGH, linestyle="--", color="grey")
+ax.set_xlabel("Predicted risk of distress in 6 months")
+fig.tight_layout()
+st.pyplot(fig)
+
+st.caption("The dotted grey line represents the cutoff of 0.12")
