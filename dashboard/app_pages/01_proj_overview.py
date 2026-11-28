@@ -13,9 +13,9 @@ six months from now.
 
 #### What this dashboard shows
 - **Watch list:** sectors ranked by their estimated risk of distress.
-- **Sector view:** a sector's recent output growth and risk history.
-- **Predict:** Predict a sector's risk of distress in 6-months based on variables
-- **Model performance:** how well the warnings worked on past data.
+- **Risk Heatmap:** A heatmap of the distress of risk of each sector from January 2015 - September 2026
+- **Sector view:** A sector's recent output growth and distress history.
+- **Model performance:** How well the warnings worked on past data.
 
 #### Key definitions
 - **Distress:** a sector's output index is lower than in the same month a
