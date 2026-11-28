@@ -52,6 +52,7 @@ c5.metric("Dropped out of High", left_high, border = True)
 
 # ------ Sector Watchlist --------------------------------------------------------------------------------------------------------
 st.subheader("Sector Watchlist")
+st.write("Risk at or above 0.1 => WATCH ; Risk at or above 0.12 => HIGH")
 st.caption("This watchlist represents the estimated risk of Malaysian Manufacturing Sector distress in **March 2027** "
 "(6-month ahead estimated distress risk from latest available date).")
 

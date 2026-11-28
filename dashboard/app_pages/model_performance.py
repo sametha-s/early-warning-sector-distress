@@ -50,5 +50,8 @@ df_2 = pd.DataFrame(data_threshold)
 
 st.table(df_2)
 
-st.write("We favour catching distress over avoiding false alarms, "
-        "because a missed sector gets no early support, while a false ")
+st.markdown("""
+- *Why favour catching cases?* A missed sector gets no early support, while a false alarm only costs extra monitoring.
+- *Why is High stricter than Watch?* Acting costs more than watching, so action goes to fewer, higher-risk sectors.
+- *Why stop at 0.10?* Below it, the gains flatter: 0.08 adds 78 warnings for only 2 more cases.
+""")
