@@ -46,6 +46,9 @@ data_threshold = {
   "Precision": [0.23, 0.20, 0.19, 0.20],
   "Recall": [0.28, 0.49, 0.51, 0.61]
 }
+df_2 = pd.DataFrame(data_threshold)
+
+st.table(df_2)
 
 st.write("We favour catching distress over avoiding false alarms, "
         "because a missed sector gets no early support, while a false ")

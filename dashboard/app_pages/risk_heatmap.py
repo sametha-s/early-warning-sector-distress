@@ -8,9 +8,9 @@ DATA = Path(__file__).parent.parent
 
 @st.cache_data
 def load():
-    hist = pd.read_parquet(DATA / "risk_history.parquet")
-    names = pd.read_csv(DATA / "division_names.csv", dtype={"division": str})
-    return hist, names
+        hist = pd.read_parquet(DATA / "risk_history.parquet")
+        names = pd.read_csv(DATA / "division_names.csv", dtype={"division": str})
+        return hist, names
 
 hist, names = load()
 
