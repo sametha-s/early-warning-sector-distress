@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.title("⚠️ Early-Warning System for Manufacturing Sector Distress")
+st.title("⚠️ Early-Warning System for Malaysian Manufacturing Sector Distress")
 
 
 st.markdown("""

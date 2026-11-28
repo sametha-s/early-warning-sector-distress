@@ -33,7 +33,7 @@ table = (table.join(names.set_index("division")) # adds sector name
             .reset_index()) # turns division from the index back into an ordinary column
 
 # ---- Page ------
-st.title("⚠️ Early-Warning for Manufacturing Sector Distress")
+st.title("⚠️ Early-Warning for Malaysian Manufacturing Sector Distress")
 st.caption(f"As of {pd.Timestamp(latest_d): %B %Y}. "
             "Risk of distress six months ahead, by manufacturing sector.")
 

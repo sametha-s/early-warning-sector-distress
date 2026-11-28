@@ -16,7 +16,7 @@ risk_heat = st.Page("app_pages/risk_heatmap.py", title = "Risk Heatmap", icon = 
 sector_look = st.Page("app_pages/sector_lookup.py", title = "Data Lookup by Sector", icon = ":material/fact_check:")
 
 # ----- Model Performance Section --------
-model_perf = st.Page("app_pages/model_performance.py", title = "Comparison", icon = ":material/graph_8:")
+model_perf = st.Page("app_pages/model_performance.py", title = " Model Reliability", icon = ":material/graph_8:")
 # ----- Data Section 
 ipi_dosm = st.Page(
     "https://open.dosm.gov.my/data-catalogue/ipi_2d",
