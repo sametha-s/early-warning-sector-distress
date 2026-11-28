@@ -23,7 +23,7 @@ six months from now.
 - **Risk:** the model's estimated probability that a sector will be in
   distress exactly six months after the selected month.
 - **Watch list:** sectors whose risk is at or above the warning threshold of
-  0.13 will be marked as HIGH risk.
+  0.12 will be marked as HIGH risk.
 
 #### Data
 Monthly Industrial Production Index (IPI) for 24 manufacturing divisions
