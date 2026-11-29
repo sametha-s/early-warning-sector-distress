@@ -3,7 +3,7 @@ import pandas as pd
 
 st.title("How reliable are the warnings?")
 st.subheader("Backtest Results")
-st.markdown("Ranks risk about twice as well as chance (PR-AUC 0.18 vs 0.09). Tested on 3 periods from April 2023 to March 2026: " 
+st.markdown("Ranks risk about twice as well as chance (Average Precision score of 0.18 vs 0.09). Tested on 3 periods from April 2023 to March 2026: " 
 "864 sector-months, 75 distress cases. The model only used data available at the time.")
 
 data = {

@@ -35,4 +35,4 @@ fig.update_xaxes(side="top")
 st.plotly_chart(fig, use_container_width=True)
 
 st.caption("Up to March 2026 these scores come from the backtest "
-        "(the model had not seen those months). From April 2026 they are live scores.")
+        "(the model had not seen those months).")

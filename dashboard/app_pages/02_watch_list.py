@@ -33,7 +33,7 @@ table = (table.join(names.set_index("division")) # adds sector name
             .reset_index()) # turns division from the index back into an ordinary column
 
 # ---- Page ------
-st.title("⚠️ Early-Warning for Malaysian Manufacturing Sector Distress")
+st.title("⚠️ Early-Warning System for Distress of Malaysian Manufacturing Sectors")
 st.caption(f"As of {pd.Timestamp(latest_d): %B %Y}. "
             "Risk of distress six months ahead, by manufacturing sector.")
 
@@ -53,7 +53,7 @@ c5.metric("Dropped out of High", left_high, border = True)
 # ------ Sector Watchlist --------------------------------------------------------------------------------------------------------
 st.subheader("Sector Watchlist")
 st.write("Risk at or above 0.1 => WATCH ; Risk at or above 0.12 => HIGH")
-st.caption("This watchlist represents the estimated risk of Malaysian Manufacturing Sector distress in **March 2027** "
+st.caption("This watch list represents the estimated risk of Malaysian Manufacturing Sector distress in **March 2027** "
 "(6-month ahead estimated distress risk from latest available date).")
 
 
